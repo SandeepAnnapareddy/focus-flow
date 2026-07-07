@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Flow</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Flow</h1>
+      <div class="streak" id="streak">🔥 0 sessions today</div>
+    </header>
+
+    <main>
+      <section class="timer-card">
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="work">Focus</button>
+          <button class="mode-tab" data-mode="short">Short Break</button>
+          <button class="mode-tab" data-mode="long">Long Break</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg viewBox="0 0 220 220" class="ring">
+            <circle cx="110" cy="110" r="100" class="ring-bg"></circle>
+            <circle cx="110" cy="110" r="100" class="ring-progress" id="ringProgress"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="time" id="timeDisplay">25:00</div>
+            <div class="current-task" id="currentTaskLabel">No task selected</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="startPauseBtn" class="primary">Start</button>
+          <button id="resetBtn">Reset</button>
+          <button id="skipBtn">Skip</button>
+        </div>
+      </section>
+
+      <section class="tasks-card">
+        <h2>Tasks</h2>
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <label>
+        Focus <input type="number" id="workMins" min="1" max="90" value="25" /> min
+      </label>
+      <label>
+        Short break <input type="number" id="shortMins" min="1" max="30" value="5" /> min
+      </label>
+      <label>
+        Long break <input type="number" id="longMins" min="1" max="60" value="15" /> min
+      </label>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
